@@ -1,0 +1,48 @@
+# Byte-compiled / cached files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Visual Studio / VS Code
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test and tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Generated models and results (recreated by running the experiment)
+models/*.joblib
+models/*.pkl
+results/*.json
+results/*.csv
+results/*.png
+
+# Local dataset files. Scratch copies stay out of git, but the copy in data/
+# is allowed through on purpose: a deployed app needs it in the repository.
+data/*.csv
+data/*.xlsx
+data/*.parquet
+!data/cleaned_animal_disease_prediction.csv
+
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini

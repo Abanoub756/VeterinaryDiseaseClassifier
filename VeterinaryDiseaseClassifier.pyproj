@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>be9b7395-d527-47a3-a712-053c49e525a2</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>app.py</StartupFile>
+    <SearchPath>
+    </SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>VeterinaryDiseaseClassifier</Name>
+    <RootNamespace>VeterinaryDiseaseClassifier</RootNamespace>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <IsWindowsApplication>False</IsWindowsApplication>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="app.py" />
+    <Compile Include="config.py" />
+    <Compile Include="src\__init__.py" />
+    <Compile Include="src\data_loader.py" />
+    <Compile Include="src\data_exploration.py" />
+    <Compile Include="src\preprocessing.py" />
+    <Compile Include="src\model_training.py" />
+    <Compile Include="src\evaluation.py" />
+    <Compile Include="src\experiments.py" />
+    <Compile Include="src\prediction.py" />
+    <Compile Include="src\visualizations.py" />
+    <Compile Include="tests\test_data_loader.py" />
+    <Compile Include="tests\test_preprocessing.py" />
+    <Compile Include="tests\test_models.py" />
+    <Compile Include="tests\test_evaluation.py" />
+    <Compile Include="tests\test_experiments.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src" />
+    <Folder Include="tests" />
+    <Folder Include="data" />
+    <Folder Include="models" />
+    <Folder Include="results" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="README.md" />
+    <Content Include="requirements.txt" />
+    <Content Include=".gitignore" />
+    <Content Include="data\README.md" />
+    <Content Include="models\README.md" />
+    <Content Include="results\README.md" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>
