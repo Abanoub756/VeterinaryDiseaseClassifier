@@ -58,10 +58,16 @@ def _default_dataset_path() -> Path:
     override = os.environ.get("VET_DATASET_PATH", "").strip()
     if override:
         return Path(override).expanduser()
-    if _LOCAL_DATASET_PATH.exists():
-        return _LOCAL_DATASET_PATH
-    if BUNDLED_DATASET_PATH.exists():
-        return BUNDLED_DATASET_PATH
+    candidates = [
+        _LOCAL_DATASET_PATH,
+        BUNDLED_DATASET_PATH,
+        PROJECT_ROOT / "cleaned_animal_disease_prediction.csv",
+    ]
+    candidates += sorted(DATA_DIR.glob("*.csv"))
+    candidates += sorted(PROJECT_ROOT.glob("*.csv"))
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
     return _LOCAL_DATASET_PATH
 
 
